@@ -1,0 +1,573 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مضيف العشق الحسيني</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --panel: #1a1a1d;
+      --text: #f6f7fb;
+      --brand: #d1a954;
+      --accent: #a11c1c;
+      --border: #2d2d32;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(0,0,0,.45);
+      --max: 1100px;
+    }
+
+    body {
+      margin:0;
+      font-family:"Cairo",sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.9;
+    }
+
+    a{color:var(--brand);text-decoration:none;transition:0.3s;}
+
+    header{
+      background: rgba(0,0,0,0.85);
+      border-bottom:1px solid var(--border);
+      position:sticky;top:0;z-index:100;
+      backdrop-filter: blur(6px);
+    }
+
+    .container{max-width:var(--max);margin:auto;padding:0 18px;}
+
+    nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0;}
+    nav ul{display:flex;gap:14px;list-style:none;margin:0;padding:0;}
+    nav a{padding:6px 14px;border-radius:12px;font-weight:bold;}
+    nav a:hover{background:var(--accent);color:#fff;}
+
+    h1,h2,h3{margin:0 0 14px;}
+
+    section{padding:50px 0;border-bottom:1px solid var(--border);}
+
+    /* البطاقات */
+    .card{
+      background:var(--panel);
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid var(--border);
+      box-shadow:var(--shadow);
+      margin-bottom:18px;
+      transition:0.4s;
+    }
+    .card:hover{transform:translateY(-4px);border-color:var(--brand);}
+
+    .event{display:flex;gap:16px;align-items:center;}
+    .event img{width:130px;height:130px;object-fit:cover;border-radius:14px;border:2px solid var(--brand);}
+
+    /* المعرض */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;}
+    .gallery img{width:100%;border-radius:14px;object-fit:cover;transition:0.4s;cursor:pointer;}
+    .gallery img:hover{transform:scale(1.05);box-shadow:0 6px 16px rgba(209,169,84,0.4);}
+
+    /* الفورم */
+    form label{display:block;margin:10px 0 4px;font-weight:bold;}
+    form input,textarea{
+      width:100%;padding:12px;border-radius:12px;
+      border:1px solid var(--border);background:#121212;color:var(--text);
+      font-size:15px;
+    }
+    button{
+      background:var(--accent);
+      border:0;
+      padding:12px 22px;
+      border-radius:12px;
+      font-weight:bold;
+      cursor:pointer;
+      color:#fff;
+      font-size:16px;
+      transition:0.3s;
+    }
+    button:hover{background:var(--brand);color:#000;}
+
+    /* الهيرو */
+    .hero{
+      text-align:center;
+      padding:70px 0;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                  url("images/ashura-bg.jpg") center/cover no-repeat;
+      border-radius: var(--radius);
+      margin-bottom:30px;
+    }
+    .hero h1{font-size:32px;color:var(--brand);margin-bottom:14px;}
+    .hero p{font-size:18px;max-width:700px;margin:auto;color:#ddd;}
+    
+    footer{
+      text-align:center;padding:22px;color:var(--muted,#aaa);
+      font-size:14px;
+   }
+ 
+
+
+
+
+/* CSS */
+.logo-container {
+  width: 200px;      /* حجم الشعار */
+  height: 200px;     /* نفس العرض لحتى يطلع دائري مضبوط */
+  overflow: hidden;  /* يخفي الأطراف الزايدة */
+  border-radius: 50%; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 20px auto; /* يوسّط الشعار بالصفحة */
+  box-shadow: 0 0 10px rgba(0,0,0,0.3); /* ظل خفيف */
+}
+
+.logo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* يملأ الدائرة بدون تمدد غريب */
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* CSS */
+.logos {
+  display: flex;
+  justify-content: center; /* يوسطن بالصفحة */
+  gap: 15px;               /* مسافة بين الشعارات */
+  margin: 15px 0;
+}
+
+.logo-container {
+  width: 150px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.logo-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ </style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo" style="display:flex; align-items:center; gap:10px;">
+        <img src="images/logo.jpeg" alt="شعار المضيف" style="height:50px; border-radius:8px;">
+        <strong>مضيف العشق الحسيني</strong>
+      </div>
+      <ul>
+        <li><a href="#archive">الأرشيف</a></li>
+        <li><a href="#upcoming">القادم</a></li>
+        <li><a href="#gallery">المعرض</a></li>
+        <li><a href="#join">المشاركة</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+
+<!-- HTML -->
+<div class="logos">
+  <div class="logo-container">
+    <img src="images/logo.jpeg" alt="شعار المضيف">
+  </div>
+  <div class="logo-container">
+    <img src="images/logo2.jpeg" alt="شعار عاشوراء">
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+<div class="container">
+  <section class="hero">
+    <h1>✦ أهلاً بكم في مضيف العشق الحسيني ✦</h1>
+    <p>نوثّق هنا جميع التوزيعات التي قدّمها المضيف في عاشوراء، الأعياد الإسلامية، وولادات الأئمة عليهم السلام.
+
+
+
+ نبذة عن المضيف
+
+تأسس مضيف العشق الحسيني عام ٢٠٢٣، وبعد مرحلة من التخطيط والعزم، انطلقنا فعليًا عام ٢٠٢٤ بميزانية متواضعة وأعضاء قلّة، لكن قلوبنا كانت عامرة بحب الحسين عليه السلام. ورغم التحديات، واصلنا الخدمة من اليوم الأول من محرّم حتى العاشر منه، لنحيي ذكرى عاشوراء بما تيسّر لنا.
+
+ومع مرور الوقت، قررنا أن لا يقتصر نشاطنا على أيام عاشوراء فقط، بل أن نشارك الفرح في المناسبات السعيدة أيضًا، فبدأنا توزيعاتنا في الأعياد الإسلامية، وولادات الأئمة الأطهار، وكذلك في المناسبات الوطنية كعيد المقاومة والتحرير.
+
+واليوم، ومع عودة عاشوراء سنة 1447 هـ، كبر المضيف وتوسع من حيث الإمكانات والأعضاء، لنخطو خطوة جديدة نعلنها بفخر: إطلاق الموقع الرسمي لمضيف العشق الحسيني، لنكون أقرب إليكم في كل مناسبة قادمة…
+
+انتظرونا دائمًا، فخدمتنا للحسين مستمرة...</p>
+  </section>
+
+  <section id="archive">
+    <h2>📚 الأرشيف</h2>
+   
+
+
+
+<div class="card event">
+      <img src="images/madifkadeem.jpeg" alt="المضيف العاشورائي">
+      <div>
+        <h3>المضيف العاشورائي 2024</h3>                                              
+      <p>توزيعات المضيف في عاشوراء   2024-1446 </p>
+    </div>
+    </div>
+
+
+
+<div class="card event">
+      <img src="images/sha3ban.jpeg" alt="توزيع 15 شعبان">
+      <div>
+        <h3>توزيع 15 شعبان</h3>                                              
+        <p>ولادة الإمام المهدي (عجل الله تعالى فرجه الشريف)</p>
+      </div>
+    </div>
+
+
+
+<div class="card event">
+      <img src="images/fotor.JPG" alt="عيد الفطر">
+      <div>
+        <h3>عيد الفطر السعيد</h3>                                              
+        <p>1 شوال  سنة 1446</p>
+      </div>
+    </div>
+
+
+
+
+<div class="card event">
+      <img src="images/mokawama.jpeg" alt="توزيع عيد الفطر">
+      <div>
+        <h3>توزيع عيد المقاومة والتحرير</h3>                                              
+        <p>25 أيار</p>
+      </div>
+    </div>
+    
+
+
+
+
+
+
+
+
+
+
+
+<div class="card event">
+      <img src="images/imam.JPG" alt="ميلاد الامام الرضا ">
+      <div>
+        <h3>مولد الامام علي الرضا عليه السلام</h3>                                              
+      <p>8 ايار 2025 /10 ذو القعدة 1446 </p>
+</div>
+    </div>
+
+
+
+
+
+
+
+ 
+
+
+
+
+<div class="card event">
+      <img src="images/2ad7a.JPG" alt="عيد  الاضحى ">
+      <div>
+        <h3>عيد الأضحى المبارك</h3>                                              
+      <p>10 ذو الحجة 1446 / 7 حزيران 2025
+</div>
+    </div>
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="card event">
+      <img src="images/alielhadi.JPG" alt=" ميلاد الامام الهادي">
+      <div>
+        <h3>مولد الامام علي الهادي عليه السلام</h3>                                              
+     <p>14  ذو الحجة 1446 /  11 حزيران 2025
+ </div>
+    </div>
+
+
+
+<div class="card event">
+      <img src="images/8adeer.JPG" alt="عيد  الغدير ">
+      <div>
+        <h3>عيد الغدير الأغر</h3>                                              
+     <p> 18 ذو الحجة 1446 /  15 حزيران 2025 
+</div>
+    </div>
+
+
+
+<div class="card event">
+      <img src="images/nabi.jpeg" alt=" المولد النبوي ">
+      <div>
+        <h3>المولد النبوي الشريف</h3>                                              
+     <p> 9/9/2025  /  17 ربيع الول 1447
+</div>
+    </div>
+
+
+
+
+  </section>
+
+  <section id="upcoming">
+    <h2>✨ التوزيعات القادمة</h2>
+    <div class="card">
+      <strong>قادم:</strong> توزيع ولادة السيدة زينب عليها السلام  بتاريخ 26/10/2025 
+    </div>
+  
+
+
+
+<div class="card">
+      <strong>قادم:</strong> ولادة السيدة فاطمة الزهراء عليها السلام بتاريخ 11/12/2025
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+
+
+<script>
+    
+    // صور الأرشيف (Event Cards)
+    const archiveEvents = [
+      { img: "madifkadeem.jpeg", title: "المضيف العاشورائي 2024", desc: "توزيعات المضيف في عاشوراء 2024-1446" },
+      { img: "sha3ban.jpeg", title: "توزيع 15 شعبان", desc: "ولادة الإمام المهدي (عج)" },
+      { img: "fotor.jpeg", title: "عيد الفطر السعيد", desc: "1 شوال سنة 1446" },
+      { img: "mokawama.jpeg", title: "توزيع عيد المقاومة والتحرير", desc: "25 أيار" },
+      { img: "imam.jpeg", title: "مولد الامام علي الرضا", desc: "8 أيار 2025 / 10 ذو القعدة 1446" },
+      { img: "2ad7a.jpeg", title: "عيد الأضحى المبارك", desc: "10 ذو الحجة 1446 / 7 حزيران 2025" },
+      { img: "alielhadi.jpeg", title: "مولد الامام علي الهادي", desc: "14 ذو الحجة 1446 / 11 حزيران 2025" },
+      { img: "8adeer.jpeg", title: "عيد الغدير الأغر", desc: "18 ذو الحجة 1446 / 15 حزيران 2025" },
+      { img: "nabi.jpeg", title: "المولد النبوي الشريف", desc: "9/9/2025 / 17 ربيع الأول 1447" }
+    ];
+
+    const archiveContainer = document.getElementById("archive-container");
+
+    archiveEvents.forEach(event => {
+      const card = document.createElement("div");
+      card.className = "card event";
+      card.innerHTML = `
+        <img src="images/${event.img}" alt="${event.title}">
+        <div>
+          <h3>${event.title}</h3>
+          <p>${event.desc}</p>
+        </div>
+      `;
+      archiveContainer.appendChild(card);
+    });
+  </script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <section id="gallery">
+    <h2>🖼 معرض الصور</h2>
+    <div class="gallery" id="gallery-container">
+      <!-- الصور ستضاف هنا -->
+    </div>
+  </section>
+
+
+
+
+
+
+
+
+
+
+
+  <section id="join">
+    <h2>🤝 شارك معنا</h2>
+<form
+  action="https://formspree.io/f/mpwjjdke"
+  method="POST"
+>
+  <label>الاسم</label>
+      <input type="text" name="name" />
+      <label>البريد الإلكتروني</label>
+      <input type="email" name="email" />
+      <label>اقتراحك</label>
+      <textarea name="message"></textarea>
+      <br>
+      <button type="submit">إرسال</button>
+    </form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<footer>
+  &copy; 2025 مضيف العشق الحسيني
+</footer>
+
+<script>
+  const imageNames = ["all.jpeg","rida.jpeg","hassan.jpeg"]; 
+  const gallery = document.getElementById("gallery-container");
+  imageNames.forEach(name => {
+    const img = document.createElement("img");
+    img.src = `images/${name}`;
+    img.alt = "صورة توزيع";
+    gallery.appendChild(img);
+  });
+</script>
+</body>
+</html>
